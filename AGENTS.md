@@ -1,91 +1,49 @@
-# SellerFlow AI: contributor and coding-agent guide
+# SellerFlow AI：贡献者与编码 Agent 指南
 
-SellerFlow AI is a production-oriented CommerceOps execution service. It turns upstream product
-facts and operator intent into evidence-backed recommendations, governed actions, external
-receipts, and an audit trail. Read `docs/vision.md`, `docs/architecture.md`, and
-`docs/roadmap.md` before changing behavior.
+SellerFlow AI 是一个面向生产环境的 CommerceOps 执行服务。它将上游商品事实和运营意图转化为有证据支撑的建议、受治理的动作、外部回执和审计轨迹。修改行为前，请先阅读 `docs/vision.md`、`docs/architecture.md` 和 `docs/roadmap.md`。
 
-## Current state
+## 当前状态
 
-M0 is the engineering foundation: typed settings, FastAPI health probes, stable error envelopes,
-request correlation, allowlisted JSON logs, OpenTelemetry inbound tracing, tests, CI, and a
-container image. There is no database, workflow runtime, AI agent, or platform connector yet.
-Do not describe planned capabilities as implemented.
+M0 是工程底座：包含类型化配置、FastAPI 健康检查、稳定错误契约、请求关联、白名单 JSON 日志、OpenTelemetry 入站追踪、自动化测试、CI 与容器声明。目前还没有数据库、工作流运行时、AI Agent 或平台连接器。不要把计划中的能力描述成已经实现。
 
-## Working agreement
+## 工作约定
 
-- Work in small vertical milestones. State the acceptance behavior, implement it, test it, and
-  update architecture, ADR, runbook, Java comparison, and interview notes in the same change.
-- The user has strong Java/Spring/JUnit experience and is learning Python tooling. Explain Python
-  mechanisms with concrete Java comparisons. Keep key control flow explicit enough to defend in
-  an interview.
-- Use Python 3.12+, `uv`, `src/sellerflow/`, Pydantic v2 at boundaries, full type annotations,
-  Ruff, Pyright strict, pytest, and pytest-asyncio. The lockfile is committed; change dependencies
-  through `uv`, not by hand-editing `uv.lock`.
-- Prefer primary official documentation for library APIs and verify version-sensitive behavior
-  before implementing it. Lock stable versions that were actually tested.
+- 按小型纵向里程碑推进。先写清验收行为，再实现、测试，并在同一次变更中更新架构、ADR、运行手册、Java 对照说明和面试笔记。
+- 用户有扎实的 Java/Spring/JUnit 经验，正在学习 Python 工具链。要用具体的 Java 对照解释 Python 机制，并把关键控制流写得足够清晰，让用户能在面试中讲明白。
+- 使用 Python 3.12+、`uv`、`src/sellerflow/`、边界上的 Pydantic v2、完整类型标注、Ruff、Pyright strict、pytest 和 pytest-asyncio。锁文件必须提交；依赖变更要通过 `uv` 完成，不能手动修改 `uv.lock`。
+- 使用库 API 时优先查官方一手文档；实现前验证对版本敏感的行为。只锁定经过实际测试的稳定版本。
 
-## Learning and teaching contract
+## 学习和教学约定
 
-The owner explicitly asked to learn this project through their existing Java backend experience.
-Treat this as a standing preference for every new conversation and milestone:
+用户明确要求结合自己已有的 Java 后端经验学习本项目。这是每个新对话、每个里程碑都要遵守的长期偏好：
 
-- Explain in Chinese by default. Keep code identifiers, commands, protocol names, and original
-  error text unchanged, then explain their meaning in Chinese.
-- Anchor a new Python concept to its closest Java/Spring/Maven/JUnit/SQL/transaction counterpart
-  before introducing Python-specific syntax. State where the analogy breaks; never imply that,
-  for example, asyncio and virtual threads or `ContextVar` and thread-bound MDC are identical.
-- Teach just in time along one executable request, state transition, or reliability scenario.
-  Do not start with a tour of every framework or dump a whole milestone's code. A lesson should
-  answer one concrete question the owner can currently see in the repository.
-- Follow a short teaching loop: one-sentence goal; Java mapping; exact files and control flow;
-  command or test that makes the behavior observable; important difference or tradeoff; one or
-  two questions to check understanding. If the owner cannot answer, revisit only that concept.
-- Before code changes, explain the reason and the small boundary to change. After changes, say
-  what changed, where to look, how to run it, expected result, and what remains unverified. The
-  owner may let us write code, but must be able to explain the design and key decisions rather
-  than copy it blindly.
-- Maintain `docs/learning/learning-plan.md` after each lesson with observed progress and the next
-  small step. Update `docs/learning/m0-zh-CN.md` or later Chinese learning notes when a durable
-  Java comparison, debugging lesson, or interview explanation is added. Do not mark a hands-on
-  exercise complete until the owner has run it or explicitly confirmed it.
+- 默认用中文讲解。代码标识符、命令、协议名和原始错误文本保持原文，再说明它们在中文里的含义。
+- 引入新的 Python 概念前，先对应到最接近的 Java/Spring/Maven/JUnit/SQL/事务概念，再讲 Python 的写法。必须指出类比在哪里不成立；不能暗示 asyncio 和虚拟线程、`ContextVar` 和绑定线程的 MDC 完全相同。
+- 围绕一条可执行的请求、状态迁移或可靠性场景做即时讲解。不要从遍历每个框架开始，也不要一次倾倒整个里程碑的代码。每节课只回答一个用户当前能在仓库中看到的具体问题。
+- 遵循简短的教学闭环：一句学习目标；Java 对照；精确的源文件和调用顺序；能观察行为的命令或测试；关键区别与权衡；一两个检查理解的问题。如果用户答不出来，只重讲那一个概念。
+- 改代码前先解释原因和要改的小边界。改完后说明改了什么、去哪里看、如何运行、预期结果，以及哪些部分尚未验证。用户可以让 AI 负责写代码，但必须能讲清设计与关键决策，不能盲目复制。
+- 每节课后更新 `docs/learning/learning-plan.md`，记录真实进度和下一小步。新增了值得长期保留的 Java 对照、调试经验或面试解释时，同步更新 `docs/learning/m0-zh-CN.md` 或后续中文学习资料。用户没有实际运行或明确确认前，不要把动手练习标成完成。
 
-## Architecture rules
+## 架构规则
 
-- The service owns tasks, evidence, AI artifacts, policy decisions, approvals, execution commands,
-  receipts, reconciliation, outbox events, and audit records. Product master data belongs upstream.
-- FastAPI is a thin boundary for authentication, validation, task creation, queries, approvals,
-  pauses, and webhooks. Business decisions live outside route functions.
-- One runtime orchestrates work. The selected runtime is LangGraph `StateGraph`; Celery only
-  delivers wakeups/triggers. Do not introduce Temporal or a second agent framework.
-- Deterministic rules own hard limits and allow/deny decisions. LLM agents produce typed proposals
-  and explanations. Never let a model directly invoke an arbitrary external write tool.
-- Persist local intent before a remote write. Use a command identity, pre-write lookup, platform
-  idempotency or a unique business key where available, and post-write verification. Timeout after
-  sending is `unknown`: reconcile before retrying. Classified transient failure may retry within
-  policy; permanent failure stops or escalates to a person.
-- Business state is durable in PostgreSQL. Redis/Celery delivery is at least once, so every
-  delivery handler must be idempotent. A checkpoint is recovery data, not a substitute for the
-  domain state machine or audit log.
-- Unknown outcomes, missing evidence, conflicting facts, or stale versions fail closed where a
-  wrong write would be unsafe.
+- 本服务拥有任务、证据、AI Artifact、策略决策、审批、执行命令、外部回执、对账、Outbox 事件和审计记录。商品主数据属于上游系统。
+- FastAPI 是薄接口边界，负责鉴权、校验、创建任务、查询、审批、暂停和 Webhook。业务决策必须放在路由函数之外。
+- 只使用一个编排运行时。选定的是 LangGraph `StateGraph`；Celery 只投递唤醒或触发消息。不要引入 Temporal 或第二套 Agent 框架。
+- 硬性限制以及允许/拒绝决策由确定性规则负责。LLM Agent 产出类型化建议和解释。绝不能让模型直接调用任意外部写入工具。
+- 外部写入前先持久化本地意图。使用命令身份、写前查询、平台幂等能力或唯一业务标识，并进行写后验证。发送后超时属于 `unknown`：必须先对账再决定是否重试。分类为瞬时失败时，可以在策略允许的范围内重试；永久失败必须停止或转人工。
+- 业务状态的可靠事实来源是 PostgreSQL。Redis/Celery 只保证至少一次投递，因此每个投递处理函数都必须幂等。检查点只是恢复数据，不能替代领域状态机或审计日志。
+- 对未知结果、缺失证据、事实冲突或过期版本，凡是错误写入可能造成不安全后果的场景，都必须默认拒绝。
 
-## Security and privacy
+## 安全与隐私
 
-- Never commit `.env`, tokens, cookies, private shop data, raw webhook payloads, or customer
-  information. Do not ask the user to paste secrets into chat. Use local `.env` with test
-  credentials or the deployment secret store; commit only `.env.example` names and safe defaults.
-- Logs use an explicit allowlist. Do not log request bodies, headers, credentials, full prompts,
-  raw product payloads, or arbitrary extra fields. M0 intentionally removes exception messages
-  and source text from error logs because either can contain sensitive values.
-- Real Shopify verification must target a legally authorized development store through official
-  APIs. No CAPTCHA bypass, browser stealth, scraping, or rate-limit evasion.
-- Preserve W3C Trace Context across HTTP, Celery messages, outbox events, and outbound calls.
-  Correlation IDs are observability data and never authentication or tenancy authorization.
+- 禁止提交 `.env`、Token、Cookie、私有店铺数据、原始 Webhook 负载或客户信息。不要让用户在聊天中粘贴密钥。真实凭据只放在本地 `.env` 或部署环境的密钥管理系统中；仓库只提交 `.env.example` 中的变量名和安全默认值。
+- 日志使用显式白名单。不要记录请求体、请求头、凭据、完整 Prompt、原始商品负载或任意额外字段。M0 刻意移除了异常消息和源码行，因为两者都可能携带敏感值。
+- Shopify 真实验证只能通过官方 API 操作合法授权的开发商店。禁止验证码绕过、浏览器 stealth、未授权抓取或规避限流。
+- 跨越 HTTP、Celery 消息、Outbox 事件和出站调用时，必须保留 W3C Trace Context。关联 ID 只用于可观测性，绝不能作为认证或租户授权依据。
 
-## Commands and quality gates
+## 命令和质量门禁
 
-Run from the repository root:
+在仓库根目录运行：
 
 ```powershell
 uv sync --all-groups
@@ -96,32 +54,22 @@ uv run pytest
 uv run sellerflow
 ```
 
-`uv sync` downloads dependencies and needs network access the first time. Normal tests must not
-need Docker, Redis, PostgreSQL, a model provider, a collector, or platform credentials. When
-PostgreSQL/Redis integration tests arrive, mark them clearly and keep a unit-test path that still
-runs on machines without Docker. Docker execution is currently unverified on the originating
-Windows host because its daemon was unavailable.
+`uv sync` 首次执行需要网络下载依赖。普通测试不得依赖 Docker、Redis、PostgreSQL、模型提供方、Collector 或平台凭据。后续引入 PostgreSQL/Redis 集成测试时，要明确标记，并保留在未安装 Docker 的机器上仍可运行的单元测试路径。原始开发用 Windows 主机上的 Docker 守护进程当时不可用，所以 Docker 执行尚未验证。
 
-## Project skills
+## 项目级 Skills
 
-Load the relevant repository skill before matching work:
+处理匹配任务前，先加载对应的仓库 Skill：
 
-| Skill | Use when |
+| Skill | 何时使用 |
 | --- | --- |
-| `python-service-bootstrap` | Changing dependencies, configuration, logging, error contracts, package layout, or quality gates |
-| `langgraph-workflow-development` | Designing or changing typed workflow state, nodes, edges, checkpoints, or interrupts |
-| `reliable-tool-gateway` | Adding a connector, external command, retries, reconciliation, outbox delivery, or audit |
-| `observability-and-testing` | Adding spans, metrics, trace propagation, deterministic telemetry tests, or failure injection |
-| `architecture-and-learning` | Closing a milestone, recording an ADR, updating diagrams/runbooks, or preparing interview explanations |
+| `python-service-bootstrap` | 修改依赖、配置、日志、错误契约、包结构或质量门禁 |
+| `langgraph-workflow-development` | 设计或修改类型化工作流状态、节点、边、检查点或人工中断 |
+| `reliable-tool-gateway` | 增加连接器、外部命令、重试、对账、Outbox 投递或审计 |
+| `observability-and-testing` | 增加 Span、指标、链路传播、确定性遥测测试或故障注入 |
+| `architecture-and-learning` | 关闭里程碑、记录 ADR、更新图与运行手册，或准备面试讲解 |
 
-Skills describe how to execute within the current architecture; they do not authorize an external
-write. Before any real remote mutation, establish the target shop, action, stop condition, and
-verification evidence. Prefer the smallest authorized test object and never repeat an ambiguous
-write without reconciliation.
+Skills 只规定如何按当前架构执行，不授权任何外部写入。执行真实远程写操作前，必须明确目标店铺、动作、停止条件和验证证据。优先选择最小的授权测试对象；遇到结果不明的写入，未完成对账前绝不能重复执行。
 
-## Definition of done for a milestone
+## 里程碑完成定义
 
-Behavior and failure paths have tests; the lockfile is current; Ruff, Pyright, and pytest pass;
-docs match observed behavior; new telemetry uses the field conventions; and the final report states
-what was actually run and what remains unverified. Do not add a framework or infrastructure
-component unless it removes a concrete risk in the current vertical slice.
+行为和失败路径都有测试；锁文件是最新的；Ruff、Pyright 和 pytest 全部通过；文档与实际观察到的行为一致；新增遥测遵守字段约定；最终汇报明确区分实际运行过的验证和尚未验证的部分。除非新组件能消除当前纵向闭环中的具体风险，否则不要增加框架或基础设施。

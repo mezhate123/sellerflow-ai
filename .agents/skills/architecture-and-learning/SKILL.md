@@ -1,68 +1,51 @@
 ---
 name: architecture-and-learning
-description: Close a SellerFlow milestone by synchronizing architecture, ADRs, state diagrams, runbooks, Java comparisons, and interview explanations with the code and observed evidence. Use for design decisions and milestone reviews; not as a substitute for implementing and testing behavior.
+description: 在 SellerFlow 每个里程碑结束时同步架构、ADR、状态图、运行手册、Java 对照和面试解释，使其与代码和实际证据一致。适用于设计决策、教学推进和里程碑复盘；不能代替实现和测试。
 ---
 
-# Architecture and learning
+# 架构与学习
 
-The project is successful only when the owner can explain and defend its design. Documentation
-is part of the deliverable, but it must describe what exists and distinguish plans from evidence.
+只有项目负责人能解释并辩护自己的设计，这个项目才算成功。文档是交付物的一部分，但必须描述实际存在的内容，并区分计划和证据。
 
-## Teaching contract
+## 教学约定
 
-The owner is a Java backend engineer learning this Python codebase. Follow `AGENTS.md`'s
-learning contract for all teaching: explain in Chinese; start from the nearest Java/Spring/Maven/
-JUnit/database concept and explicitly identify differences; teach one visible control flow at a
-time with a runnable command or test; finish with one or two understanding checks. Do not dump an
-entire milestone or expect memorization of unused APIs. Record progress, unconfirmed hands-on
-steps, and the next small lesson in `docs/learning/learning-plan.md`.
+项目负责人是 Java 后端工程师，正在通过这个 Python 代码库学习。所有教学都要遵守 `AGENTS.md` 的学习约定：默认中文；先从最接近的 Java/Spring/Maven/JUnit/数据库概念出发，再明确指出差异；一次只沿一条可见控制流讲解，并配一个可运行命令或测试；最后用一两个问题检查理解。不要倾倒整个里程碑，也不要要求用户背诵暂时用不到的 API。进度、尚未动手确认的步骤和下一小步记录在 `docs/learning/learning-plan.md`。
 
-## When closing a change or milestone
+## 关闭一次变更或里程碑时
 
-1. Compare the diff with `docs/vision.md`, `docs/architecture.md`, `docs/api.md`,
-   `docs/runbook.md`, `docs/roadmap.md`, and the glossary. Update anything whose behavior or
-   operations changed. Remove claims for unimplemented features.
-2. Record a design decision in `docs/adr/NNNN-short-title.md` when it changes a durable boundary,
-   runtime, storage model, trust boundary, operational contract, or hard-to-reverse dependency.
-   State context, decision, alternatives, consequences, status, and evidence. Update an old ADR
-   by superseding it, not silently rewriting history.
-3. Update Mermaid state/sequence diagrams only for real flows. Name the transaction boundary,
-   idempotency key, retry/unknown branch, and recovery path where relevant.
-4. Add a concrete Java comparison to `docs/learning/java-to-python.md`: what the concept maps to,
-   what is genuinely different, and one project snippet or command to inspect. Explain code in
-   the repository, not generic Python syntax only.
-5. Add interview questions the owner could now be asked and a short defensible answer grounded
-   in a test, ADR, metric, or sanitized real receipt. Include a tradeoff and a known limitation.
-6. Run all gates again and update the runbook with exactly observed commands and results. State
-   what was not run because of missing Docker, credentials, or external services.
+1. 对照 `docs/vision.md`、`docs/architecture.md`、`docs/api.md`、`docs/runbook.md`、`docs/roadmap.md` 和术语表检查改动。行为或运维方式变了就更新；移除还没有实现的功能声明。
+2. 当决策改变持久边界、运行时、存储模型、信任边界、运维契约或难以回退的依赖时，在 `docs/adr/NNNN-short-title.md` 记录 ADR。写清背景、决策、备选方案、后果、状态和证据。旧 ADR 只能被新 ADR 取代，不能悄悄改写历史。
+3. 只给真实流程更新 Mermaid 状态图和时序图。相关时标明事务边界、幂等键、重试/未知分支和恢复路径。
+4. 在 `docs/learning/java-to-python.md` 增加具体 Java 对照：对应概念是什么，真正不同在哪里，以及去仓库里看哪段代码或运行哪条命令。解释本项目的真实代码，不只讲通用 Python 语法。
+5. 增加项目负责人现在可能被问到的面试题和简短、站得住脚的答案，并让答案有测试、ADR、指标或脱敏真实回执作为依据。同时写出一个权衡和一个已知限制。
+6. 再运行全部门禁，并把实际观察到的命令与结果写进运行手册。因缺少 Docker、凭据或外部服务而未运行的验证要明确说明。
 
-## Milestone documentation contract
+## 里程碑文档契约
 
-| Document | Must answer |
+| 文档 | 必须回答的问题 |
 | --- | --- |
-| vision/scope | Who is served, what is owned, what is explicitly deferred |
-| architecture | Current components, boundaries, data ownership, trust boundaries, observability, failure behavior |
-| ADR | Why this choice, what was rejected, what it now commits us to |
-| API contract | Method/path, auth/tenant context, idempotency, request/response/error, status semantics |
-| state machine | States, events, guards, side-effect boundaries, terminal and recovery paths |
-| runbook | Start/stop, config, probes, failure diagnosis, retries/reconciliation, secret handling, rollback |
-| roadmap | Acceptance evidence per milestone and explicit non-goals |
-| learning notes | Java mapping, Python mechanism, debugging commands, interview prompts |
+| 愿景/范围 | 服务谁、拥有什么、明确推迟什么 |
+| 架构 | 当前组件、边界、数据所有权、信任边界、可观测性和失败行为 |
+| ADR | 为什么这样选、放弃了什么、现在承担什么约束 |
+| API 契约 | 方法/路径、鉴权与租户上下文、幂等、请求/响应/错误和状态语义 |
+| 状态机 | 状态、事件、守卫、副作用边界、终止和恢复路径 |
+| 运行手册 | 启停、配置、探针、故障诊断、重试/对账、密钥处理、回滚 |
+| 路线图 | 每个里程碑的验收证据与明确的非目标 |
+| 学习资料 | Java 对照、Python 机制、调试命令和面试问题 |
 
-## Review questions
+## 复盘问题
 
-- Can the owner point to the line or transaction that makes duplicate delivery safe?
-- What happens after a timeout when the platform committed the write? How is it detected?
-- Which decisions are probabilistic proposals, which are deterministic policy, and which require
-  a person? What evidence records each?
-- Which data is in a checkpoint, which in business tables, and which can be rebuilt?
-- What does one trace ID show, and which boundaries are not yet instrumented?
-- What tradeoff did we accept at this stage, and what measurable signal would trigger revisiting it?
+- 负责人能否指出保证重复投递安全的具体代码行或事务？
+- 平台已经提交写入但响应超时时会发生什么？如何发现？
+- 哪些决策是概率型建议，哪些是确定性策略，哪些必须由人批准？什么证据分别记录它们？
+- 哪些数据在检查点中，哪些在业务表中，哪些可以重建？
+- 一个 trace ID 能追到哪些环节，还有哪些边界没有埋点？
+- 当前阶段接受了什么权衡，未来出现什么可度量信号时应重新评估？
 
-## Checklist
+## 检查清单
 
-- [ ] Docs match tested behavior; roadmap separates planned from done.
-- [ ] At least one concrete failure/tradeoff is explained, not only the happy path.
-- [ ] Java analogies clarify differences rather than implying Python behaves identically.
-- [ ] Real external evidence, if referenced, is sanitized and reproducible.
-- [ ] The owner has a short explanation, demo command, and questions to self-test.
+- [ ] 文档与经过测试的行为一致，路线图区分计划与已完成。
+- [ ] 至少讲清一个具体失败路径或权衡，而不只讲正常流程。
+- [ ] Java 类比有助于理解差异，不会暗示两种语言或运行时机制完全相同。
+- [ ] 如引用真实外部证据，它已经脱敏并且可复现。
+- [ ] 负责人能用简短语言讲清设计、演示命令，并回答自测题。

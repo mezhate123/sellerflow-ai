@@ -1,63 +1,39 @@
 ---
 name: langgraph-workflow-development
-description: Design and implement SellerFlow's typed LangGraph StateGraph, persistence, recovery, conditional routing, and human interrupts. Use when adding workflow state or nodes or changing checkpoint/resume behavior; not for generic FastAPI changes or direct connector writes.
+description: 设计和实现 SellerFlow 的类型化 LangGraph StateGraph、持久化、恢复、条件路由和人工中断。适用于新增工作流状态、节点或修改检查点与恢复行为；不用于普通 FastAPI 修改或连接器直接写入。
 ---
 
-LangGraph is the selected orchestration runtime but is not installed at M0. Before the first
-workflow change, verify current official LangChain/LangGraph documentation and stable versions,
-then add and lock the packages. The December 2026 documentation review confirmed
-`AsyncPostgresSaver`, durability modes `exit`/`async`/`sync`, and `interrupt` with
-`Command(resume=...)`; recheck exact APIs against the version actually locked.
+# LangGraph 工作流开发
 
-## Model the business state first
+LangGraph 是选定的编排运行时，但 M0 尚未安装。第一次修改工作流前，必须查当前官方 LangChain/LangGraph 文档和稳定版本，再添加并锁定依赖。2026 年 12 月的官方文档核查确认了 `AsyncPostgresSaver`、`exit`/`async`/`sync` 三种 durability 模式，以及 `interrupt` 配合 `Command(resume=...)`；实际实现时仍要按锁定的版本重新核对 API。
 
-1. Update the domain state machine and glossary before drawing a graph. A graph node is not a
-   domain state. Persist business status, command IDs, approvals, receipts, and audit events in
-   our tables; checkpoints are runtime recovery data in separately managed tables.
-2. Define a typed `TypedDict` state (or typed Pydantic/dataclass where appropriate). Keep payloads
-   small: identifiers, versions, classifications, and references to persisted artifacts. Use
-   explicit reducers only where concurrent updates are possible; do not store secrets or large
-   raw payloads in checkpoints.
-3. Write deterministic routing as pure functions over typed state. Encode exactly which inputs
-   force rework, approval, safe stop, or escalation. Preserve uncertainty as a state; never let a
-   missing model field silently become a positive business decision.
-4. Use explicit nodes and conditional edges for the v1 loop. Subgraphs need a clear ownership
-   boundary. Avoid cyclic graphs without a bounded attempt count and terminal escalation path.
+## 先给业务状态建模
 
-## Side-effect boundaries
+1. 先更新领域状态机和术语表，再画图。图节点不等于领域状态。业务状态、命令 ID、审批、回执和审计事件保存到我们的业务表；检查点只是运行时恢复数据，迁移独立管理。
+2. 定义类型化 `TypedDict` 状态，必要时也可以使用类型化 Pydantic/dataclass。状态里只放标识、版本、分类和持久化 Artifact 的引用。只有确实可能并发更新时才使用显式 reducer；不要把密钥或大段原始负载放进检查点。
+3. 把确定性路由写成只依赖类型化状态的纯函数。明确哪些输入会触发返工、审批、安全停止或转人工。不确定性必须作为状态保留，模型漏字段不能悄悄变成有利的业务结论。
+4. v1 循环用显式节点和条件边表达。子图必须有清晰的归属边界。任何循环都要有最大尝试次数和终止升级路径，不能出现无界环。
 
-- LLM calls can be retried only as idempotent generation attempts with recorded model/prompt
-  version, usage, raw structured output reference, validation outcome, and attempt count. Persist
-  an accepted artifact before downstream nodes depend on it.
-- Never place a remote commerce write directly inside nondeterministic graph replay. A node may
-  commit a typed command intent and transactional outbox record; a gateway worker performs the
-  write using that stable command ID. Replaying the node must reuse the command, not issue another.
-- Put the approval interrupt at a durable boundary. On resume, reload approval and resource
-  versions by ID rather than trusting a stale object captured before the pause. Re-authorize the
-  actor and reject expired or superseded approval.
-- Use the database checkpointer with an async connection pool whose lifecycle follows the worker
-  process. Verify whether to use `sync` durability for side-effect boundaries based on the locked
-  official semantics; `exit` alone cannot recover a crash mid-run.
-- Celery messages carry only delivery metadata and W3C trace context. A delivery loads durable
-  state and resumes or starts the correct graph idempotently. Duplicate delivery must not create a
-  second workflow or command.
+## 副作用边界
 
-## Tests that prove reliability
+- LLM 调用只有作为幂等生成尝试时才能重试，并记录模型与 Prompt 版本、原始结构化输出引用、校验结果、用量和尝试次数。下游依赖输出前，先持久化已接受的 Artifact。
+- 绝不能把远程电商写入直接放进图节点，因为重放时会产生重复副作用。节点可以提交类型化命令意图和事务 Outbox 记录，由网关 Worker 使用稳定命令 ID 执行。节点重放只能复用该命令，不能再次发送。
+- 人工审批中断必须放在持久化边界上。恢复时按 ID 重新加载审批和资源版本，不能信任暂停前捕获的旧对象。重新校验操作者权限，拒绝过期、撤销或被替代的审批。
+- 数据库检查点使用异步连接池，其生命周期跟随 Worker 进程。根据锁定版本的官方语义验证副作用边界是否需要 `sync` durability；只用 `exit` 无法恢复运行中途的崩溃。
+- Celery 消息只携带投递元数据和 W3C Trace Context。一次投递按幂等方式加载持久状态，然后恢复或启动正确的图。重复投递不得创建第二个工作流或命令。
 
-- Pure unit tests for state validation, reducers, routing, loop limits, and terminal states.
-- Scripted fake agents for happy paths, schema-invalid output, factual conflicts, policy denial,
-  and exhausted rework.
-- Interrupt/resume tests that show no protected node runs before approval and that rejection,
-  cancellation, timeout, and changed resource versions cannot execute.
-- PostgreSQL checkpointer integration tests for pause, new graph/runtime instance, resume, and
-  duplicate delivery. In-memory checkpoint tests do not prove restart recovery.
-- Inject crashes before and after a command commit and after an external write; assert exactly one
-  side effect, or an `unknown` outcome awaiting reconciliation.
+## 证明可靠性的测试
 
-## Checklist
+- 纯单元测试覆盖状态校验、reducer、路由、循环上限和终止状态。
+- 用脚本化假 Agent 覆盖正常路径、Schema 无效、事实冲突、策略拒绝和返工耗尽。
+- 中断/恢复测试要证明审批前受保护节点没有执行，并证明拒绝、取消、超时和资源版本变化都不能执行写入。
+- PostgreSQL 检查点集成测试覆盖暂停、新建图或运行时实例、恢复和重复投递。内存检查点测试不能证明重启恢复。
+- 在命令提交前后、外部写入之后注入崩溃；断言外部副作用恰好一次，或者得到等待对账的 `unknown` 结果。
 
-- [ ] State, transitions, retries, and terminal outcomes are documented.
-- [ ] Every loop is bounded; human and failure exits are tested.
-- [ ] Checkpoint schema and business schema have separate migration ownership.
-- [ ] No model output authorizes its own external write.
-- [ ] Version-specific APIs came from primary docs and the lockfile records them.
+## 检查清单
+
+- [ ] 状态、迁移、重试和终止结果已经写入文档。
+- [ ] 每个循环都有上界，人工出口和失败出口均有测试。
+- [ ] 检查点 Schema 与业务 Schema 分开管理迁移。
+- [ ] 模型输出不能授权自己的外部写入。
+- [ ] 版本相关 API 来自官方一手文档，锁定版本已有记录。

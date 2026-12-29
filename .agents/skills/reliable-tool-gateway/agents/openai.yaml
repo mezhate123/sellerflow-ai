@@ -1,4 +1,4 @@
 interface:
-  display_name: "Reliable Tool Gateway"
-  short_description: "Govern external writes and reconcile outcomes"
-  default_prompt: "Use $reliable-tool-gateway to implement a typed command with idempotency and reconciliation."
+  display_name: "可靠工具网关"
+  short_description: "治理外部写入、幂等、对账与事务 Outbox"
+  default_prompt: "使用 $reliable-tool-gateway 实现包含幂等与对账的类型化命令。"

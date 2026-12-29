@@ -1,4 +1,4 @@
 interface:
-  display_name: "Python Service Bootstrap"
-  short_description: "Bootstrap and maintain the typed Python service"
-  default_prompt: "Use $python-service-bootstrap to extend the service foundation and verify its quality gates."
+  display_name: "Python 服务工程底座"
+  short_description: "用 uv 搭稳类型化的 Python 微服务工程底座"
+  default_prompt: "使用 $python-service-bootstrap 扩展服务底座并验证质量门禁。"

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Observability and Testing"
-  short_description: "Trace, log, measure, and fault-test behavior"
-  default_prompt: "Use $observability-and-testing to instrument this flow and prove its failure behavior."
+  display_name: "可观测性与测试"
+  short_description: "用日志、链路和故障测试证明服务行为"
+  default_prompt: "使用 $observability-and-testing 为这条流程增加埋点并验证故障行为。"

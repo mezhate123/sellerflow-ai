@@ -1,4 +1,4 @@
 interface:
-  display_name: "Architecture and Learning"
-  short_description: "Record decisions and explain them for interviews"
-  default_prompt: "Use $architecture-and-learning to close this milestone with updated docs and interview notes."
+  display_name: "架构与学习"
+  short_description: "记录设计决策并用 Java 经验讲透 Python 架构"
+  default_prompt: "使用 $architecture-and-learning 完成里程碑复盘、文档同步和面试讲解。"

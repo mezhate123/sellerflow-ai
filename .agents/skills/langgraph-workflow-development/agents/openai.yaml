@@ -1,4 +1,4 @@
 interface:
-  display_name: "Langgraph Workflow Development"
-  short_description: "Design durable typed LangGraph workflows"
-  default_prompt: "Use $langgraph-workflow-development to design and test the next reliable workflow slice."
+  display_name: "LangGraph 工作流开发"
+  short_description: "设计可恢复、可测试的类型化 LangGraph 工作流"
+  default_prompt: "使用 $langgraph-workflow-development 设计和测试下一个可靠的工作流闭环。"
