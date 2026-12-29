@@ -122,6 +122,7 @@ flowchart LR
 - [运行手册](docs/runbook.md)：安装、配置、探测、故障诊断、Docker 步骤与限制
 - [Java 到 Python 学习笔记](docs/learning/java-to-python.md)：Spring/JUnit 对照、调试、中间件顺序经验与面试自测
 - [M0 中文学习交接](docs/learning/m0-zh-CN.md)：用 Java 经验解释关键设计、实际验收与面试自测
+- [学习计划与当前进度](docs/learning/learning-plan.md)：每次只解决一个小问题，记录讲解与动手确认状态
 
 ## 贡献与安全
 

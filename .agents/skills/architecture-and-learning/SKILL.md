@@ -8,6 +8,15 @@ description: Close a SellerFlow milestone by synchronizing architecture, ADRs, s
 The project is successful only when the owner can explain and defend its design. Documentation
 is part of the deliverable, but it must describe what exists and distinguish plans from evidence.
 
+## Teaching contract
+
+The owner is a Java backend engineer learning this Python codebase. Follow `AGENTS.md`'s
+learning contract for all teaching: explain in Chinese; start from the nearest Java/Spring/Maven/
+JUnit/database concept and explicitly identify differences; teach one visible control flow at a
+time with a runnable command or test; finish with one or two understanding checks. Do not dump an
+entire milestone or expect memorization of unused APIs. Record progress, unconfirmed hands-on
+steps, and the next small lesson in `docs/learning/learning-plan.md`.
+
 ## When closing a change or milestone
 
 1. Compare the diff with `docs/vision.md`, `docs/architecture.md`, `docs/api.md`,

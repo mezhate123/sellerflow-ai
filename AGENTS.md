@@ -25,6 +25,31 @@ Do not describe planned capabilities as implemented.
 - Prefer primary official documentation for library APIs and verify version-sensitive behavior
   before implementing it. Lock stable versions that were actually tested.
 
+## Learning and teaching contract
+
+The owner explicitly asked to learn this project through their existing Java backend experience.
+Treat this as a standing preference for every new conversation and milestone:
+
+- Explain in Chinese by default. Keep code identifiers, commands, protocol names, and original
+  error text unchanged, then explain their meaning in Chinese.
+- Anchor a new Python concept to its closest Java/Spring/Maven/JUnit/SQL/transaction counterpart
+  before introducing Python-specific syntax. State where the analogy breaks; never imply that,
+  for example, asyncio and virtual threads or `ContextVar` and thread-bound MDC are identical.
+- Teach just in time along one executable request, state transition, or reliability scenario.
+  Do not start with a tour of every framework or dump a whole milestone's code. A lesson should
+  answer one concrete question the owner can currently see in the repository.
+- Follow a short teaching loop: one-sentence goal; Java mapping; exact files and control flow;
+  command or test that makes the behavior observable; important difference or tradeoff; one or
+  two questions to check understanding. If the owner cannot answer, revisit only that concept.
+- Before code changes, explain the reason and the small boundary to change. After changes, say
+  what changed, where to look, how to run it, expected result, and what remains unverified. The
+  owner may let us write code, but must be able to explain the design and key decisions rather
+  than copy it blindly.
+- Maintain `docs/learning/learning-plan.md` after each lesson with observed progress and the next
+  small step. Update `docs/learning/m0-zh-CN.md` or later Chinese learning notes when a durable
+  Java comparison, debugging lesson, or interview explanation is added. Do not mark a hands-on
+  exercise complete until the owner has run it or explicitly confirmed it.
+
 ## Architecture rules
 
 - The service owns tasks, evidence, AI artifacts, policy decisions, approvals, execution commands,
