@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 参与贡献与分支约定
+    url: https://github.com/mezhate123/sellerflow-ai/blob/main/CONTRIBUTING.md
+    about: 提交代码前请先阅读中文协作指南。
+  - name: 查看项目文档
+    url: https://github.com/mezhate123/sellerflow-ai/blob/main/docs/roadmap.md
+    about: 了解当前里程碑、范围与验收证据。
