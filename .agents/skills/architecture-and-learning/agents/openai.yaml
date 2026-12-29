@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture and Learning"
+  short_description: "Record decisions and explain them for interviews"
+  default_prompt: "Use $architecture-and-learning to close this milestone with updated docs and interview notes."

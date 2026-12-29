@@ -1,0 +1,33 @@
+# Local toolchains and virtual environments
+.venv/
+.uv-cache/
+.uv-python/
+
+# Python build and runtime artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+
+# Editors and operating systems
+.idea/
+.DS_Store
+Thumbs.db
+
+# Evidence captured from real external systems is never committed raw
+var/
+evidence/

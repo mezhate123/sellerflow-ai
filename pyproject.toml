@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sellerflow-ai"
+dynamic = ["version"]
+description = "Reliable, evidence-driven commerce operations execution service."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "SellerFlow AI contributors" }]
+keywords = ["commerce", "workflow", "langgraph", "fastapi", "opentelemetry"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "opentelemetry-api>=1.29,<2.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.29,<2.0",
+    "opentelemetry-instrumentation-fastapi>=0.50b0,<1.0",
+    "opentelemetry-sdk>=1.29,<2.0",
+    "pydantic-settings>=2.7,<3.0",
+    "uvicorn[standard]>=0.34,<1.0",
+]
+
+[project.scripts]
+sellerflow = "sellerflow.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1.0",
+    "pyright>=1.1.390",
+    "pytest>=8.3,<10.0",
+    "pytest-asyncio>=0.25,<2.0",
+    "ruff>=0.9,<1.0",
+]
+
+[tool.hatch.version]
+path = "src/sellerflow/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sellerflow"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers --showlocals"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = [".uv-cache", ".uv-python", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+reportMissingTypeStubs = true

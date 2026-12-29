@@ -1,0 +1,4 @@
+interface:
+  display_name: "Langgraph Workflow Development"
+  short_description: "Design durable typed LangGraph workflows"
+  default_prompt: "Use $langgraph-workflow-development to design and test the next reliable workflow slice."

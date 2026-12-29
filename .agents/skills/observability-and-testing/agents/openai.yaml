@@ -1,0 +1,4 @@
+interface:
+  display_name: "Observability and Testing"
+  short_description: "Trace, log, measure, and fault-test behavior"
+  default_prompt: "Use $observability-and-testing to instrument this flow and prove its failure behavior."

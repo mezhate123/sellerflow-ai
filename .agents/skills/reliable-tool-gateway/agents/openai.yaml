@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reliable Tool Gateway"
+  short_description: "Govern external writes and reconcile outcomes"
+  default_prompt: "Use $reliable-tool-gateway to implement a typed command with idempotency and reconciliation."

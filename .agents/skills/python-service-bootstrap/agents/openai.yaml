@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Service Bootstrap"
+  short_description: "Bootstrap and maintain the typed Python service"
+  default_prompt: "Use $python-service-bootstrap to extend the service foundation and verify its quality gates."
