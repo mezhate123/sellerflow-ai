@@ -2,7 +2,7 @@
 
 **CommerceOps AI 执行服务**：一个 Python 微服务，将上游商品事实与运营意图转化为有证据支撑的建议、确定性策略决策、可追责的人工审批、可靠的电商平台动作、写后回查回执以及完整审计轨迹。
 
-> **当前状态：M0 工程底座。** 已实现服务边界、可观测性基础、自动化测试、容器声明和项目级 Skills。持久化工作流、AI Agent 与 Shopify 执行属于后续里程碑，目前尚未实现。M0 阶段不宣称已经取得 Shopify 真实执行证据，也不代表服务已经可以用于生产环境管理商品。
+> **当前状态：M0 工程底座。** 已实现服务边界、可观测性基础、自动化测试、项目级 Skills，并通过 GitHub Actions 验证了质量门禁和容器镜像构建。持久化工作流、AI Agent 与 Shopify 执行属于后续里程碑，目前尚未实现。M0 阶段不宣称已经取得 Shopify 真实执行证据，也不代表服务已经可以用于生产环境管理商品。
 
 ## 为什么做这个项目
 
@@ -27,7 +27,7 @@
 | 请求关联与日志 | 校验或生成 `X-Request-ID`、白名单 JSON 日志、异步安全的上下文清理 | 请求头、上下文清理与日志隐私测试 |
 | OpenTelemetry 基础 | 配置 OTLP/HTTP 导出器、自动埋点 FastAPI、提取入站 W3C Trace Context | 导出的服务端 Span 与 JSON 日志共享传入的 trace ID |
 | 工程质量门禁 | Ruff、Pyright strict、pytest/pytest-asyncio、异步 httpx ASGI 测试 | 21 个测试通过；0 个类型错误；格式与 Lint 通过 |
-| 交付声明 | 多阶段非 root Dockerfile、包含本地 Jaeger 的 Compose、GitHub Actions CI | 文件已编写；尚未在原主机验证容器运行和托管 CI |
+| 交付与持续集成 | 多阶段非 root Dockerfile、包含本地 Jaeger 的 Compose、GitHub Actions CI | 托管 CI 已成功运行质量门禁与镜像构建；本地容器运行仍待验证 |
 | 协作体系 | `AGENTS.md`、README、架构、ADR、运行手册、路线图、术语表、Java 对照学习资料 | 五个项目级 Skills 均通过校验 |
 
 目前尚未包含：鉴权与租户隔离、数据库模型与迁移、Redis/Celery、LangGraph、模型调用、策略引擎、审批、平台 Connector、Tool Gateway、对账、指标、签名 Webhook，以及任何真实店铺写入。
@@ -62,7 +62,7 @@ uv run pyright
 uv run pytest
 ```
 
-在原 Windows 主机上实际观察到：pytest `21 passed`，Pyright strict `0 errors, 0 warnings, 0 informations`，Ruff `All checks passed!`。此外已经启动真实 Uvicorn 进程并发送 HTTP 请求完成探测，详见[运行手册](docs/runbook.md)。Docker 配置已编写，但本机 Docker 守护进程不可用，因此没有实际执行镜像构建与容器运行；GitHub 托管 CI 也需要推送仓库后才能验证。
+在原 Windows 主机上实际观察到：pytest `21 passed`，Pyright strict `0 errors, 0 warnings, 0 informations`，Ruff `All checks passed!`。此外已经启动真实 Uvicorn 进程并发送 HTTP 请求完成探测，详见[运行手册](docs/runbook.md)。提交 `7959693` 推送后，[GitHub Actions CI #52521931430](https://github.com/mezhate123/sellerflow-ai/actions/runs/52521931430) 的两个任务均为 `success`：Ubuntu 托管 Runner 完成格式、Lint、严格类型检查、测试以及运行时镜像构建。本机 Docker 守护进程当时不可用，因此本机镜像构建、容器运行和 Compose 多服务启动仍未验证；托管 CI 目前也只构建镜像，没有启动容器做运行探测。
 
 ## M0 架构
 
@@ -93,7 +93,7 @@ flowchart LR
 |-- docs/                      # 范围、架构、ADR、API、运行手册、路线图、学习资料
 |-- .agents/skills/            # 五个项目专属 Codex Skills
 |-- AGENTS.md                  # 长期有效的贡献者与编码 Agent 约定
-|-- Dockerfile, compose.yaml   # 运行声明（本机尚未验证 Docker 运行）
+|-- Dockerfile, compose.yaml   # 镜像已由托管 CI 构建；本机尚未验证 Docker 运行
 |-- pyproject.toml, uv.lock    # 依赖意图与精确解析结果
 `-- .github/workflows/ci.yml   # 格式、Lint、类型、测试、容器构建
 ```

@@ -4,7 +4,7 @@ SellerFlow AI 是一个面向生产环境的 CommerceOps 执行服务。它将�
 
 ## 当前状态
 
-M0 是工程底座：包含类型化配置、FastAPI 健康检查、稳定错误契约、请求关联、白名单 JSON 日志、OpenTelemetry 入站追踪、自动化测试、CI 与容器声明。目前还没有数据库、工作流运行时、AI Agent 或平台连接器。不要把计划中的能力描述成已经实现。
+M0 是工程底座：包含类型化配置、FastAPI 健康检查、稳定错误契约、请求关联、白名单 JSON 日志、OpenTelemetry 入站追踪、自动化测试、容器声明和已验证的 GitHub Actions CI。托管 CI 已通过质量门禁并成功构建运行时镜像；本机 Docker 运行仍未验证。目前还没有数据库、工作流运行时、AI Agent 或平台连接器。不要把计划中的能力描述成已经实现。
 
 ## 工作约定
 
@@ -54,7 +54,7 @@ uv run pytest
 uv run sellerflow
 ```
 
-`uv sync` 首次执行需要网络下载依赖。普通测试不得依赖 Docker、Redis、PostgreSQL、模型提供方、Collector 或平台凭据。后续引入 PostgreSQL/Redis 集成测试时，要明确标记，并保留在未安装 Docker 的机器上仍可运行的单元测试路径。原始开发用 Windows 主机上的 Docker 守护进程当时不可用，所以 Docker 执行尚未验证。
+`uv sync` 首次执行需要网络下载依赖。普通测试不得依赖 Docker、Redis、PostgreSQL、模型提供方、Collector 或平台凭据。后续引入 PostgreSQL/Redis 集成测试时，要明确标记，并保留在未安装 Docker 的机器上仍可运行的单元测试路径。原始开发用 Windows 主机上的 Docker 守护进程当时不可用，所以本机容器运行和 Compose 启动尚未验证；GitHub 托管 Runner 的镜像构建不等于容器运行验证。
 
 ## 项目级 Skills
 

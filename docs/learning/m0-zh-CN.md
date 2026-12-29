@@ -1,6 +1,6 @@
 # M0 中文学习交接：用 Java 经验讲清楚 Python 服务底座
 
-M0 的定位是工程底座，不是完整 AI 产品。它已经具备可运行的服务进程、严格配置、统一错误契约、请求关联、结构化日志、OpenTelemetry 入站链路、自动化测试、项目 Skills、容器与 CI 声明。数据库、LangGraph、模型调用、审批、Tool Gateway 与 Shopify 真实写入都还没有实现，文档和汇报中必须保持这个边界。
+M0 的定位是工程底座，不是完整 AI 产品。它已经具备可运行的服务进程、严格配置、统一错误契约、请求关联、结构化日志、OpenTelemetry 入站链路、自动化测试、项目 Skills、容器声明与已验证的 GitHub Actions CI。数据库、LangGraph、模型调用、审批、Tool Gateway 与 Shopify 真实写入都还没有实现，文档和汇报中必须保持这个边界。
 
 ## 本机实际验收
 
@@ -8,8 +8,8 @@ M0 的定位是工程底座，不是完整 AI 产品。它已经具备可运行�
 - Pyright strict：0 errors，0 warnings。
 - pytest：21 passed。
 - `uv lock --check`：锁文件与项目声明一致。
-- `docker compose config --quiet`：Compose 语法可解析，但 Docker 守护进程不可用，镜像构建与容器运行没有验证。
-- GitHub Actions 工作流已经写入，但仓库尚未推送到 GitHub，因此托管 CI 没有实际运行。
+- `docker compose config --quiet`：Compose 语法可解析，但原始开发主机的 Docker 守护进程不可用，因此本机镜像构建、容器运行和 Compose 启动没有验证。
+- GitHub Actions：提交 `7959693` 推送后，CI 运行 `52521931430` 于 2026-12-29 完成，两个任务均为 `success`。托管 Ubuntu Runner 上格式、Lint、Pyright strict、pytest 全部通过，并成功构建运行时镜像。容器任务只构建镜像，没有启动容器；本机 Docker 运行仍未验证。
 - 真实启动本地 Uvicorn 进程，发送带 `X-Request-ID: smoke-real-process` 和已知 `traceparent` 的 HTTP 请求：返回 200，JSON 日志中 request ID 与传入 trace ID 完全一致。
 
 ## 目录与 Java 工具链对照

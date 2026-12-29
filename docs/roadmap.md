@@ -3,7 +3,7 @@
 Milestones are vertical slices ordered to reduce the risk that later AI or platform work hides an
 unreliable foundation. Dates are deliberately absent; each step is accepted on evidence.
 
-## M0: Engineering foundation (implemented and locally verified)
+## M0: Engineering foundation (locally verified; hosted CI green)
 
 - [x] Python 3.12 project with uv, `pyproject.toml`, committed `uv.lock`, `src/sellerflow` layout,
   console/ASGI entry points, and hatchling build.
@@ -14,10 +14,13 @@ unreliable foundation. Dates are deliberately absent; each step is accepted on e
   span and log.
 - [x] `AGENTS.md`, five validated project Skills, license, README, vision, architecture, ADR,
   glossary, planned state model, API contract, runbook, roadmap, and Java learning notes.
-- [x] Multi-stage non-root Dockerfile, Compose declaration, and GitHub Actions workflow authored.
+- [x] Multi-stage non-root Dockerfile, Compose declaration, and GitHub Actions workflow authored;
+  hosted CI run `52521931430` passed both the Python quality job and runtime image build job.
 - [x] Observed locally: Ruff format/check pass, Pyright strict 0 errors, 21 pytest tests pass, real
-  Uvicorn process probed over HTTP with structured logs. Docker runtime and GitHub-hosted CI were
-  not available/verified on the originating host.
+  Uvicorn process probed over HTTP with structured logs. GitHub-hosted CI was verified on pushed
+  commit `7959693`. The local Docker daemon was unavailable, so local image execution, container
+  runtime, and the Compose stack remain unverified; the CI container job builds but does not run
+  the image.
 
 Acceptance boundary: this is a solid base for Python service work, not a finished AI product.
 

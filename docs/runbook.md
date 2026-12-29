@@ -76,10 +76,13 @@ locations only. Do not enable arbitrary request-body/header logging while debugg
 
 ## Docker artifacts
 
-The repository includes a multi-stage non-root image and local Compose file. On the originating
-host the Docker CLI reported client 29.6.1 but the daemon pipe was unavailable and Docker config
-access was denied. Therefore **image build and container runtime were not verified** at M0. Once a
-daemon is available:
+The repository includes a multi-stage non-root image and local Compose file. GitHub Actions CI run
+`52521931430` on commit `7959693` successfully built the runtime image on an Ubuntu-hosted runner
+(the `Container build smoke check` job). That job only proves the image can be built; it does not
+start the container. On the originating Windows host the Docker CLI reported client 29.6.1 but
+the daemon pipe was unavailable and Docker config access was denied. Therefore **local image
+execution, container runtime, and Compose startup remain unverified**. Once a local daemon is
+available:
 
 ```powershell
 docker build -t sellerflow-ai:local .
@@ -90,7 +93,7 @@ docker compose up --build
 Compose starts the API and optional local Jaeger viewer on ports 8000 and 16686. The API container
 sends OTLP to `http://jaeger:4318/v1/traces`. Container health checks use Python's standard library
 because the runtime image contains no curl. Treat these commands as documented operational
-procedure until a daemon run is recorded.
+procedure until a local daemon run is recorded.
 
 ## Diagnosis
 
