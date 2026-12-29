@@ -123,6 +123,7 @@ flowchart LR
 - [Java 到 Python 学习笔记](docs/learning/java-to-python.md)：Spring/JUnit 对照、调试、中间件顺序经验与面试自测
 - [M0 中文学习交接](docs/learning/m0-zh-CN.md)：用 Java 经验解释关键设计、实际验收与面试自测
 - [学习计划与当前进度](docs/learning/learning-plan.md)：每次只解决一个小问题，记录讲解与动手确认状态
+- [用 Java 项目的眼光看 Python 工程结构](docs/learning/project-structure-zh-CN.md)：第一课，目录对照、入口文件与阅读顺序
 
 ## 贡献与安全
 

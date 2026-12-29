@@ -18,14 +18,15 @@
 | 课次 | 只解决什么问题 | Java 对照起点 | 状态 |
 | --- | --- | --- | --- |
 | 第 0 课：先认清项目 | 之前做了什么，为什么只是地基 | 刚建好 Maven + Spring Boot 骨架，还没写业务 | 已在对话中说明；无需背细节 |
-| 第 1 课：运行起来 | 怎么跑测试、启动服务、调用接口 | `mvn test`、启动 Spring Boot、访问健康检查 | 待你动手；命令见下方 |
-| 第 2 课：启动时发生什么 | `create_app()` 如何组装应用，配置从哪来 | 启动类、配置类、`@ConfigurationProperties` | 未开始 |
-| 第 3 课：一个请求的路径 | `/health/live` 如何经过框架、中间件并返回 | Spring MVC 的 Filter → DispatcherServlet → Controller | 未开始 |
-| 第 4 课：测试怎么证明 | 一个 pytest 如何走 ASGI 应用并断言行为 | JUnit + MockMvc，测试替身与断言 | 未开始 |
-| 第 5 课：日志、错误与追踪 | request ID 如何关联日志，为什么异常不能原样打日志，OTel 怎样进入日志 | SLF4J/MDC、`@ControllerAdvice`，以及无 Spring 自动注入的显式装配 | 未开始 |
+| 第 1 课：看懂工程结构 | Python 包、模块、配置、源码、测试与入口各在哪里 | Maven 标准目录、包、Controller、DTO、Filter、配置类 | 已讲解；见 `project-structure-zh-CN.md`，待检查理解 |
+| 第 2 课：运行起来 | 怎么跑测试、启动服务、调用接口 | `mvn test`、启动 Spring Boot、访问健康检查 | 待你动手；命令见下方 |
+| 第 3 课：启动时发生什么 | `create_app()` 如何组装应用，配置从哪来 | 启动类、配置类、`@ConfigurationProperties` | 未开始 |
+| 第 4 课：一个请求的路径 | `/health/live` 如何经过框架、中间件并返回 | Spring MVC 的 Filter → DispatcherServlet → Controller | 未开始 |
+| 第 5 课：测试怎么证明 | 一个 pytest 如何走 ASGI 应用并断言行为 | JUnit + MockMvc，测试替身与断言 | 未开始 |
+| 第 6 课：日志、错误与追踪 | request ID 如何关联日志，为什么异常不能原样打日志，OTel 怎样进入日志 | SLF4J/MDC、`@ControllerAdvice`，以及无 Spring 自动注入的显式装配 | 未开始 |
 | M1 开始前 | 状态机、数据库约束与事务，为什么重复请求只产生一个结果 | Java Enum/状态机、JPA、Flyway、`@Transactional`、唯一索引、乐观锁 | 待 M1 实现后按真实代码学习 |
 
-## 第 1 课：先让它跑起来
+## 第 2 课：先让它跑起来
 
 这一课不要求看懂中间件。只确认三件事：测试能跑、服务能启动、浏览器能看到接口文档。
 
@@ -71,4 +72,5 @@ uv run sellerflow
 
 | 日期 | 内容 | 是否已讲解 | 是否已动手确认 | 下一步 |
 | --- | --- | --- | --- | --- |
-| 2026-12-29 | 说明 M0 是工程地基，列出已有能力、未实现能力与四步学习顺序 | 是 | 待确认 | 运行测试并打开 `/docs` |
+| 2026-12-29 | 说明 M0 是工程地基，列出已有能力、未实现能力与四步学习顺序 | 是 | 待确认 | 先理解工程结构 |
+| 2026-12-29 | 第 1 课：工程结构、源码包、Java 目录对照与三个入口文件 | 是 | 待回答两道理解题 | 复述结构后运行测试并打开 `/docs` |
