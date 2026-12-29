@@ -14,6 +14,8 @@ unreliable foundation. Dates are deliberately absent; each step is accepted on e
   span and log.
 - [x] `AGENTS.md`, five validated project Skills, license, README, vision, architecture, ADR,
   glossary, planned state model, API contract, runbook, roadmap, and Java learning notes.
+- [x] Chinese contribution guide, PR/issue templates, branch and review ADR, protected `main`,
+  required hosted checks, and squash-only collaboration flow.
 - [x] Multi-stage non-root Dockerfile, Compose declaration, and GitHub Actions workflow authored;
   hosted CI run `52521931430` passed both the Python quality job and runtime image build job.
 - [x] Observed locally: Ruff format/check pass, Pyright strict 0 errors, 21 pytest tests pass, real

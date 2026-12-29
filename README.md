@@ -120,6 +120,7 @@ flowchart LR
 - [计划中的状态机](docs/state-machine.md)：任务生命周期与可靠命令协议
 - [M0 API 契约](docs/api.md)：健康探针、关联请求头、错误响应与当前限制
 - [运行手册](docs/runbook.md)：安装、配置、探测、故障诊断、Docker 步骤与限制
+- [中文贡献指南](CONTRIBUTING.md)：分支模型、中文提交格式、PR 评审与合并规则
 - [Java 到 Python 学习笔记](docs/learning/java-to-python.md)：Spring/JUnit 对照、调试、中间件顺序经验与面试自测
 - [M0 中文学习交接](docs/learning/m0-zh-CN.md)：用 Java 经验解释关键设计、实际验收与面试自测
 - [学习计划与当前进度](docs/learning/learning-plan.md)：每次只解决一个小问题，记录讲解与动手确认状态
@@ -127,7 +128,9 @@ flowchart LR
 
 ## 贡献与安全
 
-修改行为前请先阅读 [AGENTS.md](AGENTS.md)，并按任务加载 `.agents/skills/` 下对应的项目 Skill。保持小步里程碑、为行为写测试，并同步更新文档。禁止提交 `.env`、访问令牌、私有店铺或客户数据以及未经脱敏的平台原始证据。公开维护联系方式后，安全问题应私下报告给维护者；不要在 Issue 中包含真实密钥。
+修改行为前请先阅读 [AGENTS.md](AGENTS.md)，并按任务加载 `.agents/skills/` 下对应的项目 Skill。协作采用受保护的 `main`、短生命周期任务分支和中文 Pull Request；提交说明使用 `feat(scope): 中文摘要` 等格式。完整步骤见[中文贡献指南](CONTRIBUTING.md)与 [ADR-0002](docs/adr/0002-trunk-based-collaboration.md)。
+
+保持小步里程碑、为行为写测试，并同步更新文档。禁止提交 `.env`、访问令牌、私有店铺或客户数据以及未经脱敏的平台原始证据。公开维护联系方式后，安全问题应私下报告给维护者；不要在 Issue 中包含真实密钥。
 
 ## 许可证
 
