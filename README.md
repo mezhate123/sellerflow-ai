@@ -1,55 +1,40 @@
 # SellerFlow AI
 
-**CommerceOps AI execution service**: a Python microservice that turns upstream product facts and
-operator intent into evidence-backed proposals, deterministic policy decisions, accountable human
-approval, reliable commerce actions, read-back receipts, and an audit trail.
+**CommerceOps AI 执行服务**：一个 Python 微服务，将上游商品事实与运营意图转化为有证据支撑的建议、确定性策略决策、可追责的人工审批、可靠的电商平台动作、写后回查回执以及完整审计轨迹。
 
-> **Status: M0 engineering foundation.** The service boundary, observability baseline, tests,
-> container definitions, and project Skills are implemented. Durable workflows, AI agents, and
-> Shopify execution are planned next and are not implemented yet. This repository makes no claim
-> of real Shopify evidence or production commerce readiness at M0.
+> **当前状态：M0 工程底座。** 已实现服务边界、可观测性基础、自动化测试、容器声明和项目级 Skills。持久化工作流、AI Agent 与 Shopify 执行属于后续里程碑，目前尚未实现。M0 阶段不宣称已经取得 Shopify 真实执行证据，也不代表服务已经可以用于生产环境管理商品。
 
-## Why this project
+## 为什么做这个项目
 
-Probabilistic agents can propose useful content, but a plausible answer is not permission to
-change a live listing. SellerFlow separates those responsibilities:
+概率型 Agent 可以提出有价值的内容建议，但“回答看起来合理”并不等于获得了修改线上商品的权限。SellerFlow 将不同职责明确分开：
 
-- **Typed agents propose.** Evidence analysis, listing generation, and independent risk review
-  produce versioned structured artifacts grounded in supplied facts.
-- **Deterministic rules decide.** Completeness, margin, price bounds, risk thresholds, rework
-  limits, and approval requirements are ordinary testable code.
-- **A durable workflow executes.** The planned LangGraph `StateGraph` owns explicit state,
-  conditional routing, bounded loops, human interrupt/resume, and PostgreSQL checkpoint recovery.
-- **A Tool Gateway writes safely.** External calls use local command IDs, idempotency, explicit
-  timeouts, at-least-once delivery, read-back receipts, and reconciliation for unknown outcomes.
-- **Operators can follow and audit every decision.** Correlation, traces, logs, metrics, receipts,
-  and append-only audit records answer different questions and remain distinct.
+- **类型化 Agent 负责提出建议。** 证据分析、Listing 生成和独立风险审查分别产出带版本的结构化 Artifact，并引用上游提供的事实依据。
+- **确定性规则负责决定是否允许。** 资料完整度、毛利、价格边界、风险阈值、返工上限和审批要求都是可测试的普通代码。
+- **持久化工作流负责可靠执行。** 计划使用 LangGraph `StateGraph` 显式管理状态、条件路由、有界循环、人工中断与恢复，以及基于 PostgreSQL 检查点的崩溃恢复。
+- **Tool Gateway 负责安全写入。** 外部调用使用本地命令 ID、幂等、明确超时、至少一次投递、写后回查回执，以及针对结果未知的对账机制。
+- **运营人员可以追踪并审计每一次决策。** 关联 ID、链路、日志、指标、回执和只追加的审计记录分别回答不同问题，不能混为一谈。
 
-The intended real verification environment is an authorized **Shopify development store** through
-the official GraphQL Admin API. Amazon SP-API is future work. SellerFlow does not promise
-profitable product selection and does not use stealth scraping or rate-limit evasion.
+第一版计划使用合法授权的 **Shopify 开发商店**，通过官方 GraphQL Admin API 完成真实验证。Amazon SP-API 属于后续工作。SellerFlow 不承诺选出盈利商品，也不使用 stealth 浏览器、验证码破解或规避限流等手段。
 
-## What exists now
+## 当前已经具备的能力
 
-| Capability | M0 behavior | Evidence |
+| 能力 | M0 当前行为 | 验证依据 |
 | --- | --- | --- |
-| Reproducible Python project | uv, Hatchling, `src/` layout, Python 3.12.16, committed lockfile | lock installs; all gates run through uv |
-| Typed service boundary | Frozen Pydantic Settings, fail-fast validation, safe local defaults | configuration tests |
-| Thin FastAPI adapter | Liveness/readiness probes, Swagger UI, generated OpenAPI | ASGI and schema tests |
-| Stable error contract | Sanitized `{"error": {code, message, request_id}}` for 404/405/422/500 | handler and unexpected-failure tests |
-| Correlation and logging | Bounded/generated `X-Request-ID`, allowlisted JSON logs, async-safe context cleanup | header, cleanup, and log privacy tests |
-| OpenTelemetry baseline | OTLP/HTTP exporter setup, FastAPI auto-instrumentation, inbound W3C parent extraction | finished span and log share incoming trace ID |
-| Engineering workflow | Ruff, Pyright strict, pytest/pytest-asyncio, async httpx ASGI tests | 21 passed; 0 type errors; lint/format clean |
-| Delivery artifacts | Multi-stage non-root Dockerfile, Compose with local Jaeger, GitHub Actions CI | authored; runtime/CI execution not verified on originating host |
-| Contributor system | `AGENTS.md`, README, architecture, ADRs, runbook, roadmap, glossary, Java learning notes | five project Skills pass the skill validator |
+| 可复现的 Python 工程 | uv、Hatchling、`src/` 布局、Python 3.12.16、已提交的锁文件 | 依赖从锁文件安装；所有质量门禁均通过 uv 执行 |
+| 类型化服务边界 | 不可变的 Pydantic Settings、启动时快速失败校验、安全的本地默认值 | 配置测试 |
+| 薄 FastAPI 接口层 | 存活/就绪探针、Swagger UI、自动生成 OpenAPI | ASGI 与 OpenAPI 契约测试 |
+| 稳定错误契约 | 对 404/405/422/500 返回脱敏的 `{"error": {code, message, request_id}}` | 异常处理器与意外失败测试 |
+| 请求关联与日志 | 校验或生成 `X-Request-ID`、白名单 JSON 日志、异步安全的上下文清理 | 请求头、上下文清理与日志隐私测试 |
+| OpenTelemetry 基础 | 配置 OTLP/HTTP 导出器、自动埋点 FastAPI、提取入站 W3C Trace Context | 导出的服务端 Span 与 JSON 日志共享传入的 trace ID |
+| 工程质量门禁 | Ruff、Pyright strict、pytest/pytest-asyncio、异步 httpx ASGI 测试 | 21 个测试通过；0 个类型错误；格式与 Lint 通过 |
+| 交付声明 | 多阶段非 root Dockerfile、包含本地 Jaeger 的 Compose、GitHub Actions CI | 文件已编写；尚未在原主机验证容器运行和托管 CI |
+| 协作体系 | `AGENTS.md`、README、架构、ADR、运行手册、路线图、术语表、Java 对照学习资料 | 五个项目级 Skills 均通过校验 |
 
-Not present yet: authentication/tenant isolation, database models/migrations, Redis/Celery,
-LangGraph, model calls, policy engine, approvals, connector, Tool Gateway, reconciliation, metrics,
-signed webhooks, or real store mutations.
+目前尚未包含：鉴权与租户隔离、数据库模型与迁移、Redis/Celery、LangGraph、模型调用、策略引擎、审批、平台 Connector、Tool Gateway、对账、指标、签名 Webhook，以及任何真实店铺写入。
 
-## Quick start
+## 快速开始
 
-Prerequisites: Python 3.12+ and [uv](https://docs.astral.sh/uv/). uv can install Python itself.
+前置条件：Python 3.12+ 与 [uv](https://docs.astral.sh/uv/)。uv 也可以自行安装 Python。
 
 ```powershell
 git clone <your-repository-url> sellerflow-ai
@@ -58,7 +43,7 @@ uv sync --all-groups
 uv run sellerflow
 ```
 
-In another shell:
+在另一个终端中验证：
 
 ```powershell
 $response = Invoke-WebRequest -Uri 'http://127.0.0.1:8000/health/live' -Headers @{'X-Request-ID'='quickstart-1'}
@@ -66,12 +51,9 @@ $response.Content
 Invoke-RestMethod -Uri 'http://127.0.0.1:8000/health/ready'
 ```
 
-Open <http://127.0.0.1:8000/docs> for OpenAPI. The default process emits allowlisted JSON logs and
-configures OTLP/HTTP export to `http://localhost:4318/v1/traces`; absence of a local collector does
-not stop HTTP requests. Set `SELLERFLOW_OTEL_ENABLED=false` for a quiet local process or copy
-[`.env.example`](.env.example) to ignored `.env`. No real credential is needed at M0.
+打开 <http://127.0.0.1:8000/docs> 查看 OpenAPI 文档。默认进程输出白名单 JSON 日志，并将追踪数据通过 OTLP/HTTP 发往 `http://localhost:4318/v1/traces`。本地没有启动 Collector 不会阻塞 HTTP 请求。若只想安静地本地运行，可设置 `SELLERFLOW_OTEL_ENABLED=false`，或复制 [`.env.example`](.env.example) 为已被 Git 忽略的 `.env`。M0 不需要任何真实密钥。
 
-## Quality gates
+## 质量门禁
 
 ```powershell
 uv run ruff format --check .
@@ -80,82 +62,71 @@ uv run pyright
 uv run pytest
 ```
 
-The originating Windows host observed `21 passed`, `0 errors, 0 warnings, 0 informations` from
-Pyright strict, and `All checks passed!` from Ruff. A real Uvicorn process was also started and
-probed; see [the runbook](docs/runbook.md). Docker was authored but not executed because the local
-Docker daemon was unavailable, and GitHub-hosted CI cannot be verified until the repository is
-pushed.
+在原 Windows 主机上实际观察到：pytest `21 passed`，Pyright strict `0 errors, 0 warnings, 0 informations`，Ruff `All checks passed!`。此外已经启动真实 Uvicorn 进程并发送 HTTP 请求完成探测，详见[运行手册](docs/runbook.md)。Docker 配置已编写，但本机 Docker 守护进程不可用，因此没有实际执行镜像构建与容器运行；GitHub 托管 CI 也需要推送仓库后才能验证。
 
-## Architecture at M0
+## M0 架构
 
 ```mermaid
 flowchart LR
-    Caller[HTTP caller] -->|request + traceparent| OTel[OTel FastAPI instrumentation]
+    Caller[HTTP 调用方] -->|请求 + traceparent| OTel[OTel FastAPI 自动埋点]
     OTel --> Corr[RequestContextMiddleware]
-    Corr --> Routes[health routes]
-    Corr --> Errors[sanitized error envelope]
-    OTel -. active span IDs .-> Logs[allowlisted JSON logs / stdout]
+    Corr --> Routes[健康检查路由]
+    Corr --> Errors[脱敏错误响应]
+    OTel -. 当前 Span ID .-> Logs[白名单 JSON 日志 / stdout]
     Corr -. request_id .-> Logs
-    OTel -->|OTLP HTTP when enabled| Backend[Jaeger or any OTLP backend]
+    OTel -->|启用时的 OTLP HTTP| Backend[Jaeger 或任意 OTLP 后端]
 ```
 
-Read [architecture.md](docs/architecture.md) for the implemented process and the separately marked
-planned v1 system. [ADR-0001](docs/adr/0001-technology-stack.md) explains the full Python, FastAPI,
-LangGraph, PostgreSQL, Celery/Redis, httpx, and OpenTelemetry selection and rejected alternatives.
+实际 M0 进程与明确标注为计划中的 v1 系统见[架构文档](docs/architecture.md)。[ADR-0001](docs/adr/0001-technology-stack.md) 说明了为什么选择 Python、FastAPI、LangGraph、PostgreSQL、Celery/Redis、httpx 与 OpenTelemetry，以及为何放弃其他方案。
 
-## Repository map
+## 仓库结构
 
 ```text
 .
 |-- src/sellerflow/
-|   |-- app.py                 # composition root
-|   |-- config.py              # typed environment settings
-|   |-- main.py / cli.py       # process entry points
-|   |-- api/                   # thin routes, schemas, errors, pure ASGI middleware
-|   `-- observability/         # context, JSON logging, OTel setup
-|-- tests/                     # behavior, privacy, and telemetry invariants
-|-- docs/                      # scope, architecture, ADR, API, runbook, roadmap, learning
-|-- .agents/skills/            # five project-specific Codex Skills
-|-- AGENTS.md                  # durable contributor and agent rules
-|-- Dockerfile, compose.yaml   # runtime artifacts (Docker run unverified here)
-|-- pyproject.toml, uv.lock    # dependency intent and resolved reproducibility
-`-- .github/workflows/ci.yml   # format, lint, type, test, container build
+|   |-- app.py                 # 应用组合根
+|   |-- config.py              # 类型化环境配置
+|   |-- main.py / cli.py       # 进程入口
+|   |-- api/                   # 薄路由、Schema、错误契约、纯 ASGI 中间件
+|   `-- observability/         # 上下文、JSON 日志、OTel 配置
+|-- tests/                     # 行为、隐私与遥测不变量测试
+|-- docs/                      # 范围、架构、ADR、API、运行手册、路线图、学习资料
+|-- .agents/skills/            # 五个项目专属 Codex Skills
+|-- AGENTS.md                  # 长期有效的贡献者与编码 Agent 约定
+|-- Dockerfile, compose.yaml   # 运行声明（本机尚未验证 Docker 运行）
+|-- pyproject.toml, uv.lock    # 依赖意图与精确解析结果
+`-- .github/workflows/ci.yml   # 格式、Lint、类型、测试、容器构建
 ```
 
-## Roadmap
+## 路线图
 
-| Milestone | Outcome |
+| 里程碑 | 目标结果 |
 | --- | --- |
-| **M0** | Engineering foundation and inbound observability baseline (this state) |
-| **M1** | PostgreSQL domain model, migrations, explicit state machines, transactions and constraints |
-| **M2** | Typed Shopify connector contract and sanitized official development-store evidence |
-| **M3** | LangGraph workflow, three structured agent roles, durable checkpoint/interrupt, Celery wakeups |
-| **M4** | Policy, approvals, governed Tool Gateway, idempotency, reconciliation, audit, signed events |
-| **M5** | Full observability, Docker deployment drills, failure injection, release and contribution docs |
+| **M0** | 工程底座与入站可观测性基础（当前状态） |
+| **M1** | PostgreSQL 领域模型、数据库迁移、显式状态机、事务与约束 |
+| **M2** | 类型化 Shopify Connector 契约，以及脱敏的官方开发商店执行证据 |
+| **M3** | LangGraph 工作流、三个独立结构化 Agent、持久化检查点与人工中断、Celery 唤醒 |
+| **M4** | 策略、审批、受治理的 Tool Gateway、幂等、对账、审计与签名事件 |
+| **M5** | 完整可观测性、Docker 部署演练、故障注入、发布与贡献文档 |
 
-Acceptance evidence for every milestone is listed in [roadmap.md](docs/roadmap.md).
+每个里程碑的验收证据见[路线图](docs/roadmap.md)。
 
-## Documentation
+## 文档导航
 
-- [Vision and scope](docs/vision.md): ownership boundaries, principles, and honest success criteria
-- [Architecture](docs/architecture.md): actual M0 boundaries, planned v1 flow, transaction model
-- [ADR-0001](docs/adr/0001-technology-stack.md): selected stack, reasons, alternatives, consequences
-- [Glossary](docs/glossary.md): evidence, artifacts, approvals, commands, receipts, unknown outcomes
-- [Planned state machines](docs/state-machine.md): task lifecycle and reliable command protocol
-- [API contract at M0](docs/api.md): probes, correlation headers, error envelope and current limits
-- [Runbook](docs/runbook.md): setup, configuration, probes, diagnosis, Docker procedure and limits
-- [Java to Python learning notes](docs/learning/java-to-python.md): Spring/JUnit mappings, debugging,
-  middleware ordering lesson, and interview self-test questions
-- [M0 中文学习交接](docs/learning/m0-zh-CN.md): 用 Java 经验解释关键设计、实际验收与面试自测
+- [愿景与范围](docs/vision.md)：数据与职责边界、设计原则、诚实的成功标准
+- [架构](docs/architecture.md)：实际 M0 边界、计划中的 v1 调用流与事务模型
+- [ADR-0001](docs/adr/0001-technology-stack.md)：最终技术选型、理由、替代方案与后果
+- [领域术语](docs/glossary.md)：证据、Artifact、审批、命令、回执与未知结果
+- [计划中的状态机](docs/state-machine.md)：任务生命周期与可靠命令协议
+- [M0 API 契约](docs/api.md)：健康探针、关联请求头、错误响应与当前限制
+- [运行手册](docs/runbook.md)：安装、配置、探测、故障诊断、Docker 步骤与限制
+- [Java 到 Python 学习笔记](docs/learning/java-to-python.md)：Spring/JUnit 对照、调试、中间件顺序经验与面试自测
+- [M0 中文学习交接](docs/learning/m0-zh-CN.md)：用 Java 经验解释关键设计、实际验收与面试自测
 
-## Contributing and security
+## 贡献与安全
 
-Read [AGENTS.md](AGENTS.md) before changing behavior; load the matching project Skill under
-`.agents/skills/`. Keep milestones small, behavior tested, and documentation synchronized. Never
-commit `.env`, access tokens, private store/customer data, or raw provider evidence. Report security
-issues privately to the repository maintainers once a public contact is published; do not include
-live credentials in an issue.
+修改行为前请先阅读 [AGENTS.md](AGENTS.md)，并按任务加载 `.agents/skills/` 下对应的项目 Skill。保持小步里程碑、为行为写测试，并同步更新文档。禁止提交 `.env`、访问令牌、私有店铺或客户数据以及未经脱敏的平台原始证据。公开维护联系方式后，安全问题应私下报告给维护者；不要在 Issue 中包含真实密钥。
 
-## License
+## 许可证
 
-[MIT](LICENSE) © 2026 SellerFlow AI contributors.
+[MIT](LICENSE) © 2026 SellerFlow AI contributors。
